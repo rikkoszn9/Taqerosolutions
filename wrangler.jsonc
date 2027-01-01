@@ -18,6 +18,6 @@
   // RESEND_API_KEY is private: add it in the Cloudflare dashboard as a secret, never here.
   "vars": {
     "ENQUIRY_TO_EMAIL": "taqerosolutions@gmail.com",
-    "ENQUIRY_FROM_EMAIL": "onboarding@resend.dev"
+    "ENQUIRY_FROM_EMAIL": "Taqero Solutions <enquiries@taqerosolutions.com>"
   }
 }

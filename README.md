@@ -26,8 +26,8 @@ Create a Resend account and an API key. In Cloudflare, open the `taqerosolutions
 Settings, Variables and Secrets, and add `RESEND_API_KEY` as a **secret**. The addresses are set in
 `wrangler.jsonc`.
 
-`onboarding@resend.dev` is a test sender. Once taqerosolutions.com is verified in Resend, change
-`ENQUIRY_FROM_EMAIL` to an address on it. `ENQUIRY_WEBHOOK_URL` can also send enquiries to Make,
+taqerosolutions.com must be verified under Domains in Resend, because enquiries are sent from
+`enquiries@taqerosolutions.com`. `ENQUIRY_WEBHOOK_URL` can also send enquiries to Make,
 Zapier, n8n or a CRM.
 
 Until a key is set, the form tells visitors their enquiry was not sent. To try the form on a
