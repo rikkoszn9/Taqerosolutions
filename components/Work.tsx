@@ -1,4 +1,3 @@
-import { BellaProject } from "./BellaProject";
 import { Demos } from "./Demos";
 import { Projects } from "./Projects";
 import { container, Heading } from "./Section";
@@ -15,7 +14,6 @@ export function Work() {
         <div className="mt-7 lg:mt-10">
           <Demos />
         </div>
-        <BellaProject />
         <Projects />
       </div>
     </section>

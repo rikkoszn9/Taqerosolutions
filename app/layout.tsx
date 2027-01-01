@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { AskButton } from "@/components/AskButton";
 import { Assistant } from "@/components/Assistant";
@@ -12,7 +12,6 @@ import "./globals.css";
 
 const display = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" });
 const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" });
-const bella = Cormorant_Garamond({ subsets: ["latin"], weight: "600", variable: "--font-bella" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -38,7 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="en-GB"
       data-scroll-behavior="smooth"
-      className={`${display.variable} ${sans.variable} ${bella.variable}`}
+      className={`${display.variable} ${sans.variable}`}
     >
       <body className="font-sans antialiased">
         <a

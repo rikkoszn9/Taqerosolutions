@@ -501,10 +501,3 @@ html:has(.assistant:modal) {
   }
 }
 
-/* Bella Beauty Studio card, in the salon’s own style. */
-.bella-art{background:#ead7b2;display:grid;place-items:center;padding:clamp(24px,5vw,52px)}
-.bella-arch{width:100%;max-width:400px;background:#fcf9f3;color:#30271d;border-radius:220px 220px 10px 10px;outline:1px solid #cfae74;outline-offset:-12px;padding:44px clamp(30px,8vw,48px) 40px;text-align:center}
-.bella-arch svg{display:block;margin:auto}
-.bella-name{font:600 30px/1.1 var(--font-bella),Georgia,serif;margin:12px auto 18px}
-.bella-row{display:flex;justify-content:space-between;gap:12px;text-align:left;font-size:16px;padding:9px 0;border-top:1px solid #e0cda9}
-.bella-row span:last-child{white-space:nowrap;color:#75572a}
