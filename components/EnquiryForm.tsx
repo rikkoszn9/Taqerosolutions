@@ -18,7 +18,7 @@ import { SERVICE_EVENT, type ServiceEventDetail } from "./ServiceLink";
 
 type Status = "idle" | "sending" | "sent" | "not_configured" | "failed" | "offline";
 
-const panel = "rounded-2xl border border-line bg-coal p-5 sm:p-8";
+const panel = "glass rounded-[1.75rem] p-5 sm:p-8";
 
 export function EnquiryForm() {
   const form = useRef<HTMLFormElement>(null);
@@ -163,11 +163,10 @@ export function EnquiryForm() {
         <Field
           name="message"
           label="Tell us about your business and what you want to automate."
-          hint="For example: what takes too long today, and which tools are involved."
           error={errors.message}
           wide
         >
-          <textarea {...field("message", true)} rows={5} required />
+          <textarea {...field("message")} rows={5} required />
         </Field>
         <Field name="budget" label="Approximate budget" optional error={errors.budget} wide>
           <select {...field("budget")} defaultValue="">

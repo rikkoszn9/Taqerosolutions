@@ -1,12 +1,13 @@
 "use client";
 
 import { Gauge, Mail, MessageCircle, RotateCcw, type LucideIcon } from "lucide-react";
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { ServiceOption } from "@/lib/enquiry";
 import { ChatDemo } from "./demos/ChatDemo";
 import { InboxDemo } from "./demos/InboxDemo";
 import { LeadDemo } from "./demos/LeadDemo";
 import type { DemoProps } from "./demos/parts";
+import { DEMO_EVENT } from "./HeroScene";
 import { buttonStyles } from "./Section";
 import { CONSULTATION_NOTE, ServiceLink } from "./ServiceLink";
 
@@ -16,12 +17,9 @@ type Demo = {
   short: string;
   promise: string;
   icon: LucideIcon;
-  title: string;
-  text: string;
   hint: string;
   company: string;
   imagine: string;
-  gains: string[];
   cta: string;
   option: ServiceOption;
   note: string;
@@ -35,19 +33,12 @@ const demos: Demo[] = [
     short: "Chatbot",
     promise: "Turns questions into bookings",
     icon: MessageCircle,
-    title: "Turn website questions into booked work",
-    text: "People ask when you’re busy or closed, and many won’t wait until tomorrow. This assistant answers straight away, finds out what they need and hands your team a complete enquiry.",
-    hint: "You’re a customer of a cleaning company. Ask anything, or book a visit, and watch the enquiry fill itself in.",
+    hint: "You’re the customer. Book a cleaning.",
     company: "Brightside Cleaning",
     imagine: "Imagine this assistant handling your customer enquiries 24/7, even when your team is busy.",
-    gains: [
-      "Customers get an answer while they’re still interested",
-      "Your team gets complete enquiries, not half the story",
-      "Anything unusual goes to a person",
-    ],
     cta: "Build My AI Assistant",
     option: "AI Chatbot",
-    note: "This demo follows a prepared script. A system built for you uses an AI model with your own approved content.",
+    note: "Simulated with a script. Yours runs on real AI with your content.",
     View: ChatDemo,
   },
   {
@@ -56,19 +47,12 @@ const demos: Demo[] = [
     short: "Leads",
     promise: "Shows who to call first",
     icon: Gauge,
-    title: "Know which customer to call first",
-    text: "Enquiries look much the same until someone reads them all. This system reads each one as it arrives, scores it and tells you why, so your best opportunities don’t wait behind a brochure request.",
-    hint: "You run a kitchen company. Open a lead to see why it got its score, or test one of your own.",
+    hint: "You’re the boss. Who do you call first?",
     company: "Harbour Kitchens",
     imagine: "Imagine knowing exactly which customers to contact first, without manually reviewing every enquiry.",
-    gains: [
-      "The most valuable enquiries get the fastest reply",
-      "Every score comes with a reason you can check",
-      "Smaller requests still get an answer, automatically",
-    ],
     cta: "Get This System for My Business",
     option: "AI Lead Generation",
-    note: "This demo adds up points from prepared examples. Yours would follow the criteria that matter to your business.",
+    note: "Simulated with sample leads. Yours follows your own criteria.",
     View: LeadDemo,
   },
   {
@@ -77,19 +61,12 @@ const demos: Demo[] = [
     short: "Inbox",
     promise: "Turns emails into next steps",
     icon: Mail,
-    title: "Turn a full inbox into a clear to-do list",
-    text: "Urgent problems, new customers and newsletters all land in the same place. This system reads every message, sorts it and drafts the reply, so you only have to check and approve.",
-    hint: "You run a furniture workshop and it’s Monday morning. Organise the inbox, then open a message to see what the system suggests.",
+    hint: "Monday morning. Organise the inbox.",
     company: "Fjord & Pine",
     imagine: "Imagine starting every morning with an organised inbox and knowing exactly what needs your attention.",
-    gains: [
-      "Urgent messages come first, not last",
-      "Replies are drafted before you sit down",
-      "Nothing goes out without your approval",
-    ],
     cta: "Automate My Business",
     option: "Business Automation",
-    note: "This demo shows prepared emails and results. A live version reads incoming messages and connects to your own tools.",
+    note: "Simulated with sample emails. Yours connects to your own inbox.",
     View: InboxDemo,
   },
 ];
@@ -99,6 +76,13 @@ export function Demos() {
   const [runs, setRuns] = useState([0, 0, 0]);
   const [engaged, setEngaged] = useState([false, false, false]);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  // The 3D objects at the top of the page open their own demo.
+  useEffect(() => {
+    const onDemo = (event: Event) => setCurrent((event as CustomEvent<number>).detail);
+    window.addEventListener(DEMO_EVENT, onDemo);
+    return () => window.removeEventListener(DEMO_EVENT, onDemo);
+  }, []);
 
   const mark = (i: number, value: boolean) =>
     setEngaged((e) => (e[i] === value ? e : e.map((v, k) => (k === i ? value : v))));
@@ -162,18 +146,9 @@ export function Demos() {
           hidden={i !== current}
           className="demo-in"
         >
-          <div className="grid gap-x-12 gap-y-4 pb-7 pt-9 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:pb-9 lg:pt-12">
-            <div>
-              <h3 className="text-[1.75rem] font-medium leading-tight sm:text-3xl">{demo.title}</h3>
-              <p className="mt-3 max-w-[40rem] leading-relaxed text-[#c6c9d2]">{demo.text}</p>
-            </div>
-            <p className="self-end rounded-xl border border-iris/35 bg-iris/10 px-5 py-4 leading-relaxed">
-              <span className="font-medium text-iris">Try it: </span>
-              {demo.hint}
-            </p>
-          </div>
+          <p className="px-1 pb-4 pt-6 font-display text-xl font-medium lg:pb-6 lg:pt-9 lg:text-3xl">{demo.hint}</p>
 
-          <div className="overflow-clip rounded-2xl border border-white/20 bg-[#0c0d12]/80 shadow-[0_2rem_6rem_-2rem_#2f5bff80] backdrop-blur-xl">
+          <div className="stage overflow-clip rounded-[1.5rem] border border-white/20 bg-[#0c0d12]/80 shadow-[0_2rem_6rem_-2rem_#2f5bff80] backdrop-blur-xl">
             <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.06] py-1.5 pl-4 pr-1.5 sm:pl-6">
               <p className="flex min-w-0 flex-wrap items-center gap-x-3 py-1">
                 <span className="font-medium">{demo.company}</span>
@@ -196,37 +171,25 @@ export function Demos() {
           </div>
 
           <div
-            className={`mt-5 grid gap-x-14 gap-y-7 rounded-2xl border p-6 transition-colors duration-700 sm:p-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:p-10 ${
+            className={`mt-5 flex flex-col gap-6 rounded-[1.5rem] border p-6 transition-colors duration-700 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12 ${
               engaged[i] ? "border-volt bg-volt" : "border-white/15 bg-white/[0.045]"
             }`}
           >
-            <div>
-              <p className="max-w-[34rem] text-balance font-display text-2xl font-medium leading-snug sm:text-[1.75rem]">
-                {demo.imagine}
-              </p>
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <ServiceLink option={demo.option} className={engaged[i] ? buttonStyles.light : buttonStyles.primary}>
-                  {demo.cta}
-                </ServiceLink>
-                <ServiceLink
-                  option={demo.option}
-                  note={CONSULTATION_NOTE}
-                  className={`${buttonStyles.secondary} ${engaged[i] ? "!border-white/70" : ""}`}
-                >
-                  Book a Free Consultation
-                </ServiceLink>
-              </div>
+            <p className="max-w-[32rem] text-balance font-display text-2xl font-medium leading-snug">{demo.imagine}</p>
+            <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
+              <ServiceLink option={demo.option} className={engaged[i] ? buttonStyles.light : buttonStyles.primary}>
+                {demo.cta}
+              </ServiceLink>
+              <ServiceLink
+                option={demo.option}
+                note={CONSULTATION_NOTE}
+                className={`${buttonStyles.secondary} ${engaged[i] ? "!border-white/70" : ""}`}
+              >
+                Book a Free Consultation
+              </ServiceLink>
             </div>
-            <ul className="space-y-3 self-center">
-              {demo.gains.map((gain) => (
-                <li key={gain} className="flex gap-3 leading-snug">
-                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-white" />
-                  {gain}
-                </li>
-              ))}
-            </ul>
           </div>
-          <p className="mt-4 max-w-[46rem] text-[0.95rem] leading-relaxed text-mist">{demo.note}</p>
+          <p className="mt-3 px-1 text-[0.95rem] text-mist">{demo.note}</p>
         </div>
       ))}
     </div>

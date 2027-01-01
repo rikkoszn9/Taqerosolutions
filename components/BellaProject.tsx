@@ -1,14 +1,6 @@
-import { Check } from "lucide-react";
 import { buttonStyles } from "./Section";
 
 const BELLA_URL = "https://claude.ai/artifact/EYQcYqnVVdFURmC9H49Rgu";
-
-const abilities = [
-  "Answers questions about treatments, prices and opening hours",
-  "Helps undecided customers choose a treatment",
-  "Collects an appointment request step by step, with a summary to check",
-  "Says so when it doesn’t know, and never promises a free slot",
-];
 
 const treatments = [
   ["Facial treatment", "CHF 90"],
@@ -22,34 +14,21 @@ const treatments = [
 export function BellaProject() {
   return (
     <div className="mt-20 lg:mt-28">
-      <h3 className="max-w-2xl text-3xl font-semibold tracking-tight sm:text-4xl">
-        Now see a finished one
-      </h3>
-      <article className="mt-8 grid overflow-hidden rounded-2xl border border-white/15 bg-black lg:grid-cols-2">
-        <div className="flex flex-col p-6 sm:p-8 lg:p-12">
+      <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">Now a finished one</h3>
+      <article className="stage mt-7 grid overflow-hidden rounded-[1.5rem] border border-white/15 bg-black lg:grid-cols-2">
+        <div className="flex flex-col justify-center p-6 sm:p-8 lg:p-12">
           <h4 className="font-display text-3xl font-medium leading-tight sm:text-4xl">
             Bella Beauty Studio
           </h4>
-          <p className="mt-3 text-lg leading-relaxed text-mist">
-            An AI receptionist for a fictional beauty salon in Bern, built to show what a finished
-            chatbot can do.
-          </p>
-          <ul className="mt-6 space-y-3">
-            {abilities.map((ability) => (
-              <li key={ability} className="flex gap-3 leading-snug">
-                <Check className="mt-0.5 size-5 shrink-0 text-sky" aria-hidden="true" />
-                <span>{ability}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-9">
+          <p className="mt-3 text-lg text-[#c6c9d2]">A fictional salon. A receptionist that never closes.</p>
+          <div className="mt-7">
             <a href={BELLA_URL} target="_blank" rel="noopener" className={buttonStyles.primary}>
               Open the Bella demo
             </a>
           </div>
           <p className="mt-4 text-[0.95rem] leading-relaxed text-mist">
-            Sign in to Claude for live AI answers. Without it, you see prepared answers. Messages in
-            live mode are sent to Claude so it can reply.
+            Sign in to Claude for live AI, which sends your messages to Claude. Otherwise you get
+            prepared answers.
           </p>
         </div>
         <div className="bella-art">

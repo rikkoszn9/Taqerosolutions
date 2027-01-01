@@ -12,8 +12,8 @@ export function Logo() {
         />
         <circle cx="14" cy="23" r="4" fill="#2f5bff" />
       </svg>
-      <span className="font-display text-lg font-semibold tracking-tight">
-        Taqero <span className="font-normal">Solutions</span>
+      <span className="whitespace-nowrap font-display text-lg font-semibold tracking-tight">
+        Taqero <span className="hidden font-normal min-[350px]:inline">Solutions</span>
       </span>
     </span>
   );

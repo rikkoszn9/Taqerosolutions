@@ -30,10 +30,9 @@ export const site = {
 } as const;
 
 export const navLinks = [
+  { label: "Demos", href: "/#work" },
   { label: "Services", href: "/#services" },
-  { label: "Our work", href: "/#work" },
   { label: "How it works", href: "/#process" },
-  { label: "Why Taqero", href: "/#why" },
   { label: "About", href: "/#about" },
   { label: "FAQ", href: "/#faq" },
 ] as const;

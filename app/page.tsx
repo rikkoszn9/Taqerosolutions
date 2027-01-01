@@ -5,8 +5,6 @@ import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { Process } from "@/components/Process";
 import { Services } from "@/components/Services";
-import { Value } from "@/components/Value";
-import { Why } from "@/components/Why";
 import { Work } from "@/components/Work";
 import { faqs, services } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -47,11 +45,9 @@ export default function Home() {
         }}
       />
       <Hero />
-      <Value />
-      <Services />
       <Work />
+      <Services />
       <Process />
-      <Why />
       <About />
       <Enquiry />
       <Faq />

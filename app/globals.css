@@ -86,29 +86,6 @@
   }
 }
 
-/* Workflow demo: a signal runs down each active wire, then the wire stays lit. */
-.wire-lit {
-  stroke-dasharray: 100;
-  animation: wire-draw 0.7s ease-out both;
-}
-.wire-pulse {
-  stroke-dasharray: 6 200;
-  stroke-dashoffset: 6;
-  animation: wire-pulse 1.5s ease-in-out 3 both;
-}
-@keyframes wire-draw {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-@keyframes wire-pulse {
-  to {
-    stroke-dashoffset: -106;
-  }
-}
 .log-line {
   animation: log-in 0.4s ease-out both;
 }
@@ -130,15 +107,270 @@
   }
 }
 
-/* Scroll reveal. The hidden state is only ever added by JavaScript. */
-.reveal {
-  transition:
-    opacity 0.6s ease-out,
-    translate 0.6s ease-out;
+.glass {
+  border: 1px solid #ffffff24;
+  background: linear-gradient(#ffffff17, #ffffff0a), #0b0d14b8;
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: inset 0 1px #ffffff1f;
 }
-.reveal[data-hidden="true"] {
-  opacity: 0;
-  translate: 0 16px;
+.press {
+  transition-property: color, background-color, border-color, scale;
+  transition-duration: 0.2s;
+}
+.press:active {
+  scale: 0.95;
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes rise {
+  from {
+    translate: 0 70%;
+    opacity: 0;
+  }
+}
+
+/* The phone navigation makes room for the keyboard. */
+.dock {
+  pointer-events: none;
+  transition: translate 0.25s ease-out;
+}
+.dock > div {
+  pointer-events: auto;
+}
+body:has(input:focus, textarea:focus, select:focus) .dock {
+  translate: 0 130%;
+}
+
+/* Service cards: a swipeable row on phones, a grid on larger screens. */
+.snap-row {
+  display: flex;
+  gap: 1rem;
+  margin-inline: -1.25rem;
+  padding: 0.5rem 1.25rem 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+  scrollbar-width: none;
+}
+.snap-row > * {
+  flex: 0 0 min(82%, 21rem);
+  scroll-snap-align: start;
+}
+@media (min-width: 64rem) {
+  .snap-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-inline: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .snap-row > .lg\:col-span-3 .art {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+}
+.tilt {
+  position: relative;
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(22rem circle at var(--mx, 50%) var(--my, 0%), #2f5bff3d, transparent 70%),
+    linear-gradient(#171a24, #0b0d13);
+  box-shadow:
+    inset 0 1px #ffffff26,
+    0 1.5rem 3rem -1.5rem #000;
+  transform: perspective(60rem) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.art {
+  overflow: visible;
+}
+.play .pop,
+.play .slide,
+.play .grow,
+.play .join {
+  animation: 0.6s cubic-bezier(0.34, 1.5, 0.5, 1) var(--d, 0s) both;
+}
+.play .pop {
+  animation-name: pop;
+}
+.play .slide {
+  animation-name: slide;
+}
+.play .grow {
+  animation-name: grow;
+}
+.play .join {
+  animation-name: join;
+  animation-duration: 1s;
+}
+.pop,
+.join {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+.flow {
+  stroke-dasharray: 100;
+}
+.play .flow {
+  animation: flow 0.5s ease-out 0.15s both;
+}
+.play .flow-2 {
+  animation-delay: 0.6s;
+}
+.join-a {
+  --from: -46px, -30px;
+}
+.join-b {
+  --from: 46px, -30px;
+}
+.join-c {
+  --from: -46px, 30px;
+}
+.join-d {
+  --from: 46px, 30px;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0.05);
+  }
+}
+@keyframes join {
+  from {
+    opacity: 0;
+    transform: translate(var(--from)) rotate(-60deg) scale(0.6);
+  }
+}
+@keyframes flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+.process-track {
+  position: absolute;
+  left: 1.3125rem;
+  top: 0.5rem;
+  bottom: 2rem;
+  width: 2px;
+  background: #ffffff24;
+}
+.process-fill {
+  background: var(--color-volt);
+  transform-origin: top left;
+}
+@media (min-width: 64rem) {
+  .process-track {
+    left: 0;
+    right: 0;
+    top: 1.3125rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+.about-light {
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(38rem circle at 72% 38%, #4f76ff, transparent 70%), radial-gradient(34rem circle at 24% 80%, #5a35e0, transparent 70%);
+}
+.scroll-line {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Scroll-linked effects, where the browser supports them. Everything is fully visible without. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-line {
+      animation: fill-x linear both;
+      animation-timeline: scroll();
+    }
+    .stage {
+      transform-origin: 50% 0;
+      animation: stage-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .word {
+      animation: word-in linear both;
+      animation-timeline: view();
+      animation-range: cover 12% cover 34%;
+    }
+    .process {
+      view-timeline: --process;
+    }
+    .process-fill {
+      animation: fill-y linear both;
+      animation-timeline: --process;
+      animation-range: entry 40% cover 62%;
+    }
+    @media (min-width: 64rem) {
+      .process-fill {
+        animation-name: fill-x;
+      }
+    }
+    .about-light {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes fill-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes stage-in {
+  from {
+    transform: perspective(70rem) rotateX(24deg) scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes word-in {
+  from {
+    opacity: 0.28;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-18%, 8%, 0) scale(1.2);
+  }
+  to {
+    transform: translate3d(14%, -8%, 0) scale(1.2);
+  }
 }
 
 /* FAQ panels open smoothly where the browser supports it. */
@@ -170,9 +402,6 @@
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .wire-pulse {
-    display: none;
   }
 }
 
