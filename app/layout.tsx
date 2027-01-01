@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Funnel_Display, Funnel_Sans } from "next/font/google";
 import type { ReactNode } from "react";
+import { AskButton } from "@/components/AskButton";
+import { Assistant } from "@/components/Assistant";
 import { Dock } from "@/components/Dock";
+import { Orb } from "@/components/Orb";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { site } from "@/lib/site";
@@ -48,6 +51,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main id="main">{children}</main>
         <Footer />
         <Dock />
+        <AskButton className="press glass fixed bottom-6 right-6 z-40 hidden min-h-14 items-center gap-3 rounded-full pl-2.5 pr-6 font-medium hover:border-sky lg:flex">
+          <Orb className="size-9" />
+          Ask our AI
+        </AskButton>
+        <Assistant />
       </body>
     </html>
   );

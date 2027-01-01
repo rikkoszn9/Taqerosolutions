@@ -143,6 +143,102 @@ body:has(input:focus, textarea:focus, select:focus) .dock {
   translate: 0 130%;
 }
 
+/* The AI assistant. */
+.orb {
+  position: relative;
+  display: block;
+  flex: none;
+  border-radius: 50%;
+  overflow: clip;
+  isolation: isolate;
+  background: #1b2fd0;
+  box-shadow:
+    0 0 1.6rem -0.2rem #4f6dffb0,
+    inset 0 0 0 1px #ffffff40;
+}
+.orb::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  background: conic-gradient(#2f5bff, #b7a2ff 20%, #5a35e0 40%, #7fd4ff 58%, #2f5bff 72%, #e9e4ff 84%, #2f5bff);
+  filter: blur(6px);
+  animation: orb 9s linear infinite;
+}
+.orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 34% 24%, #ffffffd9, transparent 30%),
+    radial-gradient(circle at 50% 120%, #060a33, transparent 62%);
+}
+.orb-thinking::before {
+  animation-duration: 1.4s;
+}
+@keyframes orb {
+  to {
+    rotate: 360deg;
+  }
+}
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-sky);
+  animation: dot 1s ease-in-out infinite alternate;
+}
+.dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes dot {
+  to {
+    opacity: 0.25;
+    translate: 0 -3px;
+  }
+}
+.assistant {
+  position: fixed;
+  inset: auto;
+  top: var(--view-top, 0);
+  left: 0;
+  z-index: 70;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--view, 100dvh);
+  max-height: none;
+  overflow: clip;
+  color: #fff;
+  background: radial-gradient(30rem circle at 50% -10rem, #23348f, transparent 75%), #090a10;
+  outline: none;
+}
+.assistant[open] {
+  animation: sheet 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes sheet {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+html:has(.assistant:modal) {
+  overflow: hidden;
+}
+@media (min-width: 64rem) {
+  .assistant {
+    inset: auto 1.5rem 1.5rem auto;
+    width: 26rem;
+    height: min(42rem, 100dvh - 7rem);
+    border: 1px solid #ffffff2e;
+    border-radius: 1.75rem;
+    box-shadow: 0 2rem 6rem -1rem #2f5bff73, 0 1rem 3rem #000;
+  }
+}
+
 /* Service cards: a swipeable row on phones, a grid on larger screens. */
 .snap-row {
   display: flex;

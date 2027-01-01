@@ -57,3 +57,15 @@ permission before naming them.
 - `wrangler.jsonc`: Cloudflare settings and domain
 - `app/globals.css`: colours and motion
 - `components/`: one file per section
+
+## AI assistant
+
+`components/Assistant.tsx` is the chat window and `worker/assistant.ts` the server side. It runs on
+Cloudflare Workers AI, so there is no extra key. What it knows and how it behaves is in
+`lib/assistant/prompt.ts`; services and FAQs come from `lib/content.ts`.
+
+- Models: `ASSISTANT_MODELS` in `wrangler.jsonc`, tried in order.
+- Limits: 8 messages a minute per visitor, 40 in total (`ratelimits`, counted per Cloudflare location).
+- On the Workers Free plan, the assistant pauses until 00:00 UTC once the free daily amount is used.
+  On a paid plan, extra use is billed.
+- Conversations are not stored.

@@ -34,10 +34,19 @@ export function EnquiryForm() {
       requestAnimationFrame(() => {
         const select = form.current?.elements.namedItem("service");
         if (select instanceof HTMLSelectElement) {
-          const { option, note } = (event as CustomEvent<ServiceEventDetail>).detail;
+          const { option, note, fill } = (event as CustomEvent<ServiceEventDetail>).detail;
           select.value = option;
           const extra = form.current?.elements.namedItem("additional");
           if (note && extra instanceof HTMLTextAreaElement && !extra.value.trim()) extra.value = note;
+          // Details from the AI assistant. Anything the visitor typed themselves stays.
+          for (const [name, value] of Object.entries(fill ?? {})) {
+            const el = form.current?.elements.namedItem(name);
+            if (name === "service" || !(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) continue;
+            if (!el.value.trim() || el.value === el.dataset.filled) {
+              el.value = value;
+              el.dataset.filled = value;
+            }
+          }
           setErrors(({ service: _cleared, ...rest }) => rest);
         }
       });

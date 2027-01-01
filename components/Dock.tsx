@@ -2,7 +2,9 @@
 
 import { House, LayoutGrid, Play, Send } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
+import { AskButton } from "./AskButton";
+import { Orb } from "./Orb";
 
 const items = [
   { id: "top", label: "Home", href: "/", icon: House },
@@ -16,10 +18,16 @@ export function Dock() {
   const active = useActiveSection(items.map((i) => i.id));
   return (
     <nav aria-label="Quick navigation" className="dock fixed inset-x-0 bottom-0 z-50 flex justify-center lg:hidden">
-      <div className="glass mx-4 mb-[max(0.75rem,env(safe-area-inset-bottom))] grid w-full max-w-sm grid-cols-4 gap-1 rounded-[1.6rem] p-1.5">
-        {items.map(({ id, label, href, icon: Icon }) => (
+      <div className="glass mx-4 mb-[max(0.75rem,env(safe-area-inset-bottom))] grid w-full max-w-sm grid-cols-5 gap-0.5 rounded-[1.6rem] p-1.5">
+        {items.map(({ id, label, href, icon: Icon }, i) => (
+          <Fragment key={id}>
+          {i === 2 && (
+            <AskButton className="press flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-[1.25rem] text-[0.8125rem] font-medium text-white">
+              <Orb className="-mt-5 size-10" />
+              Ask AI
+            </AskButton>
+          )}
           <Link
-            key={id}
             href={href}
             aria-current={active === id ? "true" : undefined}
             className="press flex min-h-13 flex-col items-center justify-center gap-0.5 rounded-[1.25rem] text-[0.8125rem] font-medium text-[#c6c9d2] transition-colors duration-300 aria-[current]:bg-volt aria-[current]:text-white"
@@ -27,6 +35,7 @@ export function Dock() {
             <Icon className="size-5" strokeWidth={1.9} aria-hidden="true" />
             {label}
           </Link>
+          </Fragment>
         ))}
       </div>
     </nav>

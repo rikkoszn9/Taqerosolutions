@@ -3,11 +3,13 @@
 import { Gauge, Mail, MessageCircle, RotateCcw, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { ServiceOption } from "@/lib/enquiry";
+import { AskButton } from "./AskButton";
 import { ChatDemo } from "./demos/ChatDemo";
 import { InboxDemo } from "./demos/InboxDemo";
 import { LeadDemo } from "./demos/LeadDemo";
 import type { DemoProps } from "./demos/parts";
 import { DEMO_EVENT } from "./HeroScene";
+import { Orb } from "./Orb";
 import { buttonStyles } from "./Section";
 import { CONSULTATION_NOTE, ServiceLink } from "./ServiceLink";
 
@@ -190,6 +192,12 @@ export function Demos() {
             </div>
           </div>
           <p className="mt-3 px-1 text-[0.95rem] text-mist">{demo.note}</p>
+          {demo.id === "chatbot" && (
+            <AskButton className="mt-1 inline-flex min-h-11 items-center gap-2.5 px-1 font-medium text-sky underline decoration-sky/40 underline-offset-[6px] hover:text-white">
+              <Orb className="size-6" />
+              Talk to our real AI
+            </AskButton>
+          )}
         </div>
       ))}
     </div>

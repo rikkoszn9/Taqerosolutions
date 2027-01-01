@@ -1,10 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import type { ServiceOption } from "@/lib/enquiry";
+import type { Enquiry, ServiceOption } from "@/lib/enquiry";
 
 export const SERVICE_EVENT = "taqero:service";
-export type ServiceEventDetail = { option: ServiceOption; note?: string };
+export type ServiceEventDetail = { option: ServiceOption; note?: string; fill?: Partial<Enquiry> };
 
 const textLink =
   "inline-flex min-h-11 items-center font-medium text-sky underline decoration-sky/40 underline-offset-[6px] transition-colors hover:text-white hover:decoration-white";

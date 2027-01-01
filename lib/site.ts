@@ -18,7 +18,7 @@ export const site = {
     address: "",
     registration: "",
     governingLaw: "",
-    updated: "29 December 2026",
+    updated: "1 January 2027",
   },
 
   /** Add the full profile URL to turn each one into a link. */

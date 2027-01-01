@@ -25,6 +25,16 @@ export default function Privacy() {
         type to deliver the site and keep it secure. This website does not set advertising or
         analytics cookies.
       </p>
+      <h2 id="assistant">The AI assistant</h2>
+      <p>
+        When you chat with our AI assistant, your messages are sent to our hosting provider,
+        Cloudflare, where an AI model writes the answer. If you mention a website, our server reads
+        its public page to give you a better answer. We do not save the conversation, and it
+        disappears when you close or reload this page. Cloudflare states that it does not use this content to
+        train AI models. Your IP address is used briefly to limit how many messages can be sent.
+        You are talking to software, its answers can be wrong, and nothing is sent to us until you
+        send the enquiry form yourself. Please do not enter sensitive information.
+      </p>
       <h2>How we use it</h2>
       <p>
         We use your details to read and answer your enquiry, and to prepare a proposal if you ask
