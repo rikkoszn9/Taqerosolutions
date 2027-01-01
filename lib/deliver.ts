@@ -1,7 +1,14 @@
 import type { Enquiry } from "./enquiry";
 
+export type DeliveryEnv = {
+  RESEND_API_KEY?: string;
+  ENQUIRY_TO_EMAIL?: string;
+  ENQUIRY_FROM_EMAIL?: string;
+  ENQUIRY_WEBHOOK_URL?: string;
+};
+
 /**
- * Sends an enquiry to every channel that is configured in the environment.
+ * Sends an enquiry to every channel that is configured in Cloudflare.
  *
  * Email (Resend):  RESEND_API_KEY, ENQUIRY_TO_EMAIL, ENQUIRY_FROM_EMAIL
  * Webhook:         ENQUIRY_WEBHOOK_URL (Make, Zapier, n8n, a CRM…)
@@ -10,11 +17,11 @@ import type { Enquiry } from "./enquiry";
  */
 export async function deliver(
   enquiry: Enquiry,
+  env: DeliveryEnv,
 ): Promise<"delivered" | "failed" | "not_configured"> {
   const jobs: Promise<void>[] = [];
 
-  const { RESEND_API_KEY, ENQUIRY_TO_EMAIL, ENQUIRY_FROM_EMAIL, ENQUIRY_WEBHOOK_URL } =
-    process.env;
+  const { RESEND_API_KEY, ENQUIRY_TO_EMAIL, ENQUIRY_FROM_EMAIL, ENQUIRY_WEBHOOK_URL } = env;
 
   if (RESEND_API_KEY && ENQUIRY_TO_EMAIL && ENQUIRY_FROM_EMAIL) {
     jobs.push(

@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "taqerosolutions",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Cloudflare creates the DNS records and certificates for these by itself.
+  "routes": [
+    { "pattern": "taqerosolutions.com", "custom_domain": true },
+    { "pattern": "www.taqerosolutions.com", "custom_domain": true }
+  ],
+  // RESEND_API_KEY is private: add it in the Cloudflare dashboard as a secret, never here.
+  "vars": {
+    "ENQUIRY_TO_EMAIL": "taqerosolutions@gmail.com",
+    "ENQUIRY_FROM_EMAIL": "onboarding@resend.dev"
+  }
+}

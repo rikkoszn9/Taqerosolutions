@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = { poweredByHeader: false };
+// Builds plain files into /out. The enquiry form is handled by worker/index.ts.
+const nextConfig: NextConfig = { output: "export" };
 
 export default nextConfig;
