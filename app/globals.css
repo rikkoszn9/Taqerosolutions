@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme {
+  --color-coal: #101114;
+  --color-slate: #1a1c21;
+  --color-line: #2a2d35;
+  --color-mist: #a9adb8;
+  --color-volt: #2f5bff;
+  --color-volt-deep: #1f46db;
+  --color-sky: #9db2ff;
+  --color-alert: #ff9d94;
+  --color-iris: #b7a2ff;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: #000;
+  }
+  body {
+    background: #000;
+    color: #fff;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-volt);
+    color: #fff;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .field {
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 0.5rem;
+    border: 1px solid #4a4e5a;
+    background: #000;
+    padding: 0.7rem 0.9rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #fff;
+    transition: border-color 0.15s;
+  }
+  .field:hover {
+    border-color: #747a8a;
+  }
+  .field:focus {
+    outline: 2px solid var(--color-volt);
+    outline-offset: 0;
+    border-color: var(--color-volt);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-alert);
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.5rem;
+    background: #000
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23a9adb8' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E")
+      no-repeat right 0.9rem center;
+  }
+}
+
+/* Workflow demo: a signal runs down each active wire, then the wire stays lit. */
+.wire-lit {
+  stroke-dasharray: 100;
+  animation: wire-draw 0.7s ease-out both;
+}
+.wire-pulse {
+  stroke-dasharray: 6 200;
+  stroke-dashoffset: 6;
+  animation: wire-pulse 1.5s ease-in-out 3 both;
+}
+@keyframes wire-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wire-pulse {
+  to {
+    stroke-dashoffset: -106;
+  }
+}
+.log-line {
+  animation: log-in 0.4s ease-out both;
+}
+@keyframes log-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+/* Demo panels fade in when switched to, so the change is noticeable. */
+.demo-in {
+  animation: demo-in 0.35s ease-out both;
+}
+@keyframes demo-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/* Scroll reveal. The hidden state is only ever added by JavaScript. */
+.reveal {
+  transition:
+    opacity 0.6s ease-out,
+    translate 0.6s ease-out;
+}
+.reveal[data-hidden="true"] {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+/* FAQ panels open smoothly where the browser supports it. */
+@supports (interpolate-size: allow-keywords) {
+  .faq {
+    interpolate-size: allow-keywords;
+  }
+  .faq::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.25s ease-out,
+      content-visibility 0.25s allow-discrete;
+  }
+  .faq[open]::details-content {
+    height: auto;
+  }
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wire-pulse {
+    display: none;
+  }
+}
+
+/* Bella Beauty Studio card, in the salon’s own style. */
+.bella-art{background:#ead7b2;display:grid;place-items:center;padding:clamp(24px,5vw,52px)}
+.bella-arch{width:100%;max-width:400px;background:#fcf9f3;color:#30271d;border-radius:220px 220px 10px 10px;outline:1px solid #cfae74;outline-offset:-12px;padding:44px clamp(30px,8vw,48px) 40px;text-align:center}
+.bella-arch svg{display:block;margin:auto}
+.bella-name{font:600 30px/1.1 var(--font-bella),Georgia,serif;margin:12px auto 18px}
+.bella-row{display:flex;justify-content:space-between;gap:12px;text-align:left;font-size:16px;padding:9px 0;border-top:1px solid #e0cda9}
+.bella-row span:last-child{white-space:nowrap;color:#75572a}
