@@ -15,9 +15,15 @@
     { "pattern": "taqerosolutions.com", "custom_domain": true },
     { "pattern": "www.taqerosolutions.com", "custom_domain": true }
   ],
+  // The AI assistant. The limits are per minute and stop one visitor using up the daily allowance.
+  "ratelimits": [
+    { "name": "CHAT_PER_VISITOR", "namespace_id": "4101", "simple": { "limit": 8, "period": 60 } },
+    { "name": "CHAT_TOTAL", "namespace_id": "4102", "simple": { "limit": 40, "period": 60 } }
+  ],
   // RESEND_API_KEY is private: add it in the Cloudflare dashboard as a secret, never here.
   "vars": {
     "ENQUIRY_TO_EMAIL": "taqerosolutions@gmail.com",
-    "ENQUIRY_FROM_EMAIL": "Taqero Solutions <enquiries@taqerosolutions.com>"
+    "ENQUIRY_FROM_EMAIL": "Taqero Solutions <enquiries@taqerosolutions.com>",
+    "ASSISTANT_MODELS": "@cf/google/gemma-4-26b-a4b-it,@cf/nvidia/nemotron-3-120b-a12b"
   }
 }
