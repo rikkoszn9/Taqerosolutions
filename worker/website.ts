@@ -20,10 +20,10 @@ export function findWebsite(messages: string[], ownHost: string): string | null 
 export async function readWebsite(url: string): Promise<string | null> {
   try {
     const response = await fetch(url, {
-      headers: { "User-Agent": "TaqeroAssistant/1.0 (+https://taqerosolutions.com)", Accept: "text/html" },
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; TaqeroAssistant/1.0; +https://taqerosolutions.com)", Accept: "text/html,application/xhtml+xml,*/*;q=0.8", "Accept-Language": "en,de;q=0.7" },
       signal: AbortSignal.timeout(5_000),
-      cf: { cacheTtl: 900, cacheEverything: true },
-    } as RequestInit);
+    });
+    if (!response.ok) console.warn(`Website ${new URL(url).host} answered ${response.status}`);
     if (!response.ok || !response.body || !/text\/html/i.test(response.headers.get("Content-Type") ?? "")) {
       await response.body?.cancel();
       return null;
@@ -40,7 +40,8 @@ export async function readWebsite(url: string): Promise<string | null> {
     }
     await reader.cancel().catch(() => {});
     return toText(html) || null;
-  } catch {
+  } catch (error) {
+    console.warn("Website could not be read:", error instanceof Error ? error.message : error);
     return null;
   }
 }

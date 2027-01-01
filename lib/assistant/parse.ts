@@ -31,8 +31,16 @@ export function parseAnswer(raw: string): Parsed {
     return "";
   });
 
-  out.ask = [...new Set(out.ask)].slice(0, 3);
-  out.text = rest
+  // The model sometimes forgets the word "ask" or repeats it.
+  const loose = rest.replace(/\[\[\s*([^[\]:{}]{2,60})\s*\]\]/g, (_all, value: string) => {
+    out.ask.push(...value.split("|").map((s) => s.trim()).filter(Boolean));
+    return "";
+  });
+
+  out.ask = [...new Set(out.ask.map((s) => s.replace(/^ask:\s*/i, "")).map((s) => s.charAt(0).toUpperCase() + s.slice(1)))]
+    .filter(Boolean)
+    .slice(0, 3);
+  out.text = loose
     .replace(/\[\[[\s\S]*$/, "") // a tag that is still arriving
     .replace(/\[$/, "")
     .replace(/\*\*(.+?)\*\*/g, "$1")

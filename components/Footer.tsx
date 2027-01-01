@@ -37,7 +37,7 @@ export function Footer() {
           )}
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-x-7 border-t border-white/10 pt-4 text-[0.95rem] text-mist">
-          <p className="w-full py-2 sm:mr-auto sm:w-auto">© 2026 Taqero Solutions. All rights reserved.</p>
+          <p className="w-full py-2 sm:mr-auto sm:w-auto">© {new Date().getFullYear()} Taqero Solutions. All rights reserved.</p>
           <Link href="/privacy" className={link}>
             Privacy Policy
           </Link>
