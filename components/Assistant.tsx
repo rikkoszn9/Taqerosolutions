@@ -197,7 +197,7 @@ export function Assistant() {
             <div className="m-auto flex flex-col items-center py-4 text-center">
               <Orb className="size-28" />
               <h2 className="mt-7 text-3xl font-semibold tracking-tight">What eats your time?</h2>
-              <p className="mt-2 max-w-[17rem] text-mist">Tell me about your business, in any language.</p>
+              <p className="mt-2 max-w-[17rem] text-mist">Tell me about your business.</p>
               <div className="mt-6 flex flex-col items-center gap-2">
                 {starters.map((s) => (
                   <button key={s} type="button" className={pill} onClick={() => send(s)}>
