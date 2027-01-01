@@ -1,11 +1,12 @@
 import { deliver, type DeliveryEnv } from "../lib/deliver";
 import { normalise, validate } from "../lib/enquiry";
+import { handleAssistant, type AssistantEnv } from "./assistant";
 
 /**
  * Runs on Cloudflare. Pages are served as static files; only /api/ requests
  * reach this code (see "run_worker_first" in wrangler.jsonc).
  */
-type Env = DeliveryEnv & { ASSETS: { fetch(request: Request): Promise<Response> } };
+type Env = DeliveryEnv & AssistantEnv & { ASSETS: { fetch(request: Request): Promise<Response> } };
 
 const MAX_BODY = 50_000;
 
@@ -13,6 +14,7 @@ const worker = {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === "/api/enquiry") return handleEnquiry(request, env);
+    if (pathname === "/api/assistant") return handleAssistant(request, env);
     if (pathname.startsWith("/api/")) return Response.json({ code: "not_found" }, { status: 404 });
     return env.ASSETS.fetch(request);
   },
