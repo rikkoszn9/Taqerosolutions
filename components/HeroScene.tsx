@@ -72,9 +72,9 @@ export function HeroScene() {
         <img
           src="/hero-objects.webp"
           alt=""
-          width={1200}
-          height={960}
-          className={`pointer-events-none absolute inset-0 mx-auto h-full w-auto max-w-none object-contain transition-opacity duration-500 ${ready ? "opacity-0" : ""}`}
+          width={900}
+          height={721}
+          className={`pointer-events-none absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 transition-opacity duration-500 ${ready ? "opacity-0" : ""}`}
         />
         <canvas
           ref={canvas}
