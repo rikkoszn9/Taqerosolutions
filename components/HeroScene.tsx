@@ -74,7 +74,7 @@ export function HeroScene() {
           alt=""
           width={900}
           height={721}
-          className={`pointer-events-none absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 transition-opacity duration-500 ${ready ? "opacity-0" : ""}`}
+          className={`pointer-events-none absolute left-1/2 top-0 h-full w-auto max-w-none -translate-x-1/2 transition-opacity duration-150 ${ready ? "opacity-0" : ""}`}
         />
         <canvas
           ref={canvas}
