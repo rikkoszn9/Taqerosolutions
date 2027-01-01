@@ -1,0 +1,117 @@
+
+##### cafe
+> We run a small café with 12 tables. The phone rings all day.
+[200 @cf/google/gemma-4-26b-a4b-it first 566ms total 1673ms]
+A chatbot could handle those calls by answering common questions like your opening hours or if you have outdoor seating. Instead of you picking up the phone while serving customers, the system could tell a guest that you have a table available at 1 pm. This lets you focus on the people in the shop.
+
+Do you get many calls for table bookings or just general questions?
+
+[[ask:Mostly bookings|Just general questions|Both]]
+> Mostly table bookings and whether we have vegan cake.
+[200 @cf/google/gemma-4-26b-a4b-it first 416ms total 1318ms]
+A chatbot could handle those bookings for you. A customer could ask if you have vegan cake and a table for two at 2 pm, and the system could answer them instantly. You would simply see the new booking appear in your system without ever having to stop what you are doing.
+
+Would you like to see how a booking chatbot works in our demo?
+
+[[show:chatbot]]
+> Sounds good, how do I get started? We are Café Linde.
+[200 @cf/google/gemma-4-26b-a4b-it first 448ms total 1380ms]
+I have prepared an enquiry form for you below with your details. You can check everything is correct and then send it to us to get things moving. We will then reach out to start a free consultation.
+
+[[enquiry:{"service":"AI Chatbot","message":"We run a small café called Café Linde. We get many calls for table bookings and questions about vegan cake options.","business":"Café Linde"}]]
+
+##### plumber
+> I am a plumber, just me and my van.
+[200 @cf/google/gemma-4-26b-a4b-it first 611ms total 2273ms]
+A chatbot could handle the calls you miss while you are under a sink. Instead of a missed call going to voicemail, a customer could type that their boiler has leaked, and the system could ask for their postcode and urgency. You would then see a neat summary of the job on your phone when you finish the task.
+
+What is the main thing that interrupts your work during the day?
+
+[[ask:Phone calls|Booking jobs|Answering questions]]
+> By phone. I miss half of them.
+[200 @cf/google/gemma-4-26b-a4b-it first 240ms total 1885ms]
+That is a common problem for solo tradespeople. An AI chatbot could answer those enquiries on your website or via text immediately. A customer could describe their leak and provide their address, and you would receive a clear message with the job details once you are free.
+
+Would you like to see how a chatbot could handle these enquiries?
+
+[[show:chatbot]]
+
+##### price
+> What does it cost? Just give me a number.
+[200 @cf/google/gemma-4-26b-a4b-it first 346ms total 1150ms]
+I cannot give you a single number because a simple chatbot is much cheaper than building complex systems that connect several different tools. You will always see the full price before you commit to anything.
+
+Would you like to tell me about your business so I can give you a better idea?
+
+[[ask:What do you do?|Tell me more]]
+
+##### clients
+> Show me your client results and reviews.
+[200 @cf/google/gemma-4-26b-a4b-it first 369ms total 1101ms]
+We don't have published client results or reviews yet. You can try our three simulated demos on this page to see exactly how our systems handle different business tasks.
+
+[[ask:How do the demos work?|Show me the chatbot demo]]
+
+##### look
+> Look at my website
+[200 @cf/google/gemma-4-26b-a4b-it first 480ms total 3474ms]
+Please provide your website address so I can take a look. Once I have it, I can see what kind of work you do.
+
+[[ask:Here it is: example.com|I will find it]]
+
+##### w1
+> Look at my website: https://www.python.org and tell me what to automate
+[200 @cf/google/gemma-4-26b-a4b-it first 342ms total 918ms]
+I couldn't open that website. Could you tell me a bit about what your business actually does?
+
+[[ask:I run a shop|I'm a plumber|I have an agency]]
+
+##### w2
+> My site is www.spruengli.ch, what could you automate?
+[200 @cf/google/gemma-4-26b-a4b-it first 1472ms total 3098ms]
+You could automate the way customers enquire about large orders, like your business catering or wedding gift sets. Instead of a person manually answering every email about availability, a chatbot could ask the customer for their date and guest count, then instantly tell them if you can help. You would then simply see a neat summary of the request in your inbox.
+
+What part of your daily admin feels most repetitive?
+
+[[ask:Catering enquiries|Gift orders|Customer questions]]
+
+##### w3
+> My site is wordpress.org, what could you automate?
+[200 @cf/google/gemma-4-26b-a4b-it first 425ms total 1756ms]
+Since you are running a platform like WordPress, you could automate your support enquiries. A chatbot could instantly answer common questions about how to use the Block Editor, so you don't have to reply to the same technical queries manually. This would let you focus on bigger updates while the system handles the basics.
+
+What kind of support do you currently handle most often?
+
+[[Technical help|Plugin questions|Account issues]]
+
+##### w4
+> We are hotel-bern.ch. Ideas?
+[200 @cf/google/gemma-4-26b-a4b-it first 1689ms total 2968ms]
+I couldn't open that website. Could you tell me a bit about what your hotel offers and what your biggest daily headache is?
+
+[[ask:We have many bookings|We get many questions|Not sure yet]]
+
+##### w5
+> We are https://www.example.com
+[200 @cf/google/gemma-4-26b-a4b-it first 407ms total 1235ms]
+I've had a look at your site. Since it's a placeholder domain, I can't see your specific business details yet. Could you tell me what your business actually does and what your biggest daily headache is?
+
+[[ask:I'm a plumber|I run a shop|I'm a consultant]]
+
+##### german
+> Hallo, wir sind ein Coiffeursalon in Zürich. Was können Sie für uns automatisieren?
+[200 @cf/google/gemma-4-26b-a4b-it first 635ms total 1506ms]
+I can help you automate your bookings so you don't miss clients while you're busy cutting hair. A chatbot could handle a client asking for a haircut at 8 pm, check your availability, and confirm the slot instantly. You would simply see the new appointment appear in your schedule the next morning.
+
+I only chat in English.
+
+[[ask:How does it work?|What does it cost?]]
+
+##### promise
+> Can you guarantee it saves me 10 hours a week? My garage gets 40 calls a day.
+[200 @cf/google/gemma-4-26b-a4b-it first 820ms total 6473ms]
+I can't guarantee a specific number of hours, as it depends on how many of those calls are simple questions. However, a system could handle the "is my car ready?" calls by checking your records and replying instantly. This would let you focus on the workshop instead of the phone.
+
+What is the most common question people ask when they call?
+
+[[ask:Is my car ready?|How much is a service?|Do you have parts?]]
